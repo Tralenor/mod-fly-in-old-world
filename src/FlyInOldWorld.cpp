@@ -6,7 +6,10 @@
 #include "Player.h"
 
 enum {
-    OLD_WORLD_FLYING_SPELL = 200001
+    //200001 for new spell id.
+    OLD_WORLD_FLYING_SPELL = 200001,
+    COLD_WEATHER_FLYING = 54197 
+    
 };
 
 // Add player scripts
@@ -20,7 +23,8 @@ public:
         uint32 v_map = GetVirtualMapForMapAndZone(mapId, zoneId);
         if (v_map == 0 || v_map == 1)
         {
-            if (!player->HasSpell(OLD_WORLD_FLYING_SPELL))
+            //If the custom spell exists and the player has it, it'll skip checking for COLD_WEATHER_FLYING. this is a QOL for plug'n'play
+            if (!player->HasSpell(OLD_WORLD_FLYING_SPELL) && !player->HasSpell(COLD_WEATHER_FLYING))
             {
                 return false;
             }
